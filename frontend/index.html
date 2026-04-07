@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sant Parmanand | Staff Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body class="dark-theme" style="background: radial-gradient(circle at center, #1a1f2e 0%, var(--bg-base) 100%);">
+    
+    <div class="login-container">
+        <div class="login-form-box">
+            <div class="hospital-logo">
+                <div class="hospital-logo-icon">🏥</div>
+                <h2>Sant Parmanand Hospital</h2>
+            </div>
+            
+            <h3>Staff Portal Access</h3>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Staff ID / Username</label>
+                    <input type="text" id="username" name="user" required autocomplete="off" placeholder="e.g. admin">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="pass" required autocomplete="off" placeholder="••••••••">
+                </div>
+                
+                <button type="submit" class="btn-primary" id="loginBtn">Authenticate</button>
+                
+                <div id="loginMessage" class="form-message"></div>
+            </form>
+            
+            <div style="margin-top: 2rem; text-align: center;">
+                <a href="dashboard.html" class="login-link" style="border: none; opacity: 0.6; font-size: 0.8rem;">Switch to Admin Dashboard (Simulation)</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const loginMessage = document.getElementById('loginMessage');
+            const loginBtn = document.getElementById('loginBtn');
+            const API_BASE = 'http://127.0.0.1:5000';
+            
+            try {
+                loginBtn.disabled = true;
+                loginBtn.textContent = 'Authenticating...';
+                loginMessage.textContent = '';
+                loginMessage.className = 'form-message';
+                
+                const response = await fetch(`${API_BASE}/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ user: username, pass: password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    loginMessage.textContent = 'Login Successful! Redirecting...';
+                    loginMessage.className = 'form-message msg-success';
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } else {
+                    loginMessage.textContent = data.message || 'Authentication Failed.';
+                    loginMessage.className = 'form-message msg-error';
+                    // Shake effect
+                    const formBox = document.querySelector('.login-form-box');
+                    formBox.style.transform = 'translateX(-10px)';
+                    setTimeout(() => formBox.style.transform = 'translateX(10px)', 100);
+                    setTimeout(() => formBox.style.transform = 'translateX(-10px)', 200);
+                    setTimeout(() => formBox.style.transform = 'translateX(0)', 300);
+                }
+            } catch (err) {
+                loginMessage.textContent = 'System offline or unreachable.';
+                loginMessage.className = 'form-message msg-error';
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Authenticate';
+                if(loginMessage.className.includes('msg-error')) {
+                   document.getElementById('password').value = '';
+                   document.getElementById('password').focus();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

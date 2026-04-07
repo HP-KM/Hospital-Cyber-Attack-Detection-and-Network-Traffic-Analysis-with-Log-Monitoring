@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sant Parmanand | Cyber Defense Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta name="description" content="Simulated cybersecurity dashboard for monitoring hospital system attacks.">
+</head>
+<body class="dark-theme">
+    <div class="container container-dashboard">
+        <header>
+            <div class="brand">
+                <h1>Sant Parmanand Hospital</h1>
+                <div class="subtitle">Cyber Defense Center (CDC)</div>
+            </div>
+            <div id="system-status" class="status-normal">Status: Normal</div>
+            <a href="index.html" class="login-link">Logout / Switch to User View</a>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('monitoring')">Live Monitoring</button>
+            <button class="tab-btn" onclick="switchTab('analytics')">Analytics Data</button>
+        </div>
+
+        <main id="tab-monitoring" class="grid tab-content active-tab" style="display: grid;">
+            <section class="panel control-panel">
+                <div class="control-content">
+                    <h2>Simulation Controls</h2>
+                    <p class="control-description">Execute a simulated proxy botnet brute-force attack against the authentication endpoints.</p>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button id="trigger-attack-btn" class="btn-danger">Trigger Brute Force Attack</button>
+                    <button id="stop-attack-btn" class="btn-defense" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.4); min-width: 150px;">Halt Attack Instantly</button>
+                </div>
+            </section>
+
+            <section class="panel defense-panel">
+                <h2>Incident Response Controls</h2>
+                <div class="defense-buttons">
+                    <button id="btn-block-ip" class="btn-defense">Block Attacker IP</button>
+                    <button id="btn-lock-account" class="btn-defense">Lock Admin Account</button>
+                    <button id="btn-rate-limit" class="btn-defense">Enable Rate Limiting</button>
+                </div>
+            </section>
+
+            <section class="panel network-panel">
+                <h2>Network Traffic Analysis</h2>
+                <div class="network-stats" style="font-family: 'Fira Code', monospace; line-height: 1.6; color: #cbd5e1;">
+                    <p><strong>Request Rate:</strong> <span id="nw-rate" style="color: #f87171;">0.0</span> <span style="font-size: 0.8rem; opacity: 0.7;">req/sec</span></p>
+                    <p><strong>Suspected Attacker IP:</strong> <span id="nw-ip" style="color: #60a5fa;">None</span></p>
+                    <p><strong>Target Endpoint:</strong> <span id="nw-target" style="color: #a78bfa;">/login</span></p>
+                    <p><strong>Attack Duration:</strong> <span id="nw-duration" style="color: #fbbf24;">0s</span></p>
+                </div>
+            </section>
+
+            <section class="panel alerts-wrapper">
+                <h2>Active Alerts</h2>
+                <div class="alerts-panel">
+                    <ul id="alerts-list">
+                        <!-- Alerts will be dynamically injected here -->
+                    </ul>
+                </div>
+            </section>
+
+            <section class="panel logs-wrapper">
+                <h2>System Event Logs <span class="live-indicator">LIVE</span></h2>
+                <div class="logs-panel">
+                    <pre id="logs-viewer">Initializing connection to Log Server...</pre>
+                </div>
+            </section>
+        </main>
+
+        <main id="tab-analytics" class="grid tab-content" style="display: none;">
+            <section class="panel graph-wrapper" style="grid-column: 1 / -1; height: 450px !important; max-height: 450px !important; overflow: hidden;">
+                <h2>Authentication Analytics</h2>
+                <div class="chart-container" style="position: relative; width: 100%; height: 350px !important; display: block;">
+                    <canvas id="authChart" width="100%" height="350"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.style.display = 'none';
+            });
+            
+            const activeTab = document.getElementById('tab-' + tabId);
+            activeTab.style.display = 'grid'; // Maintain grid layout in both tabs
+        }
+    </script>
+</body>
+</html>
